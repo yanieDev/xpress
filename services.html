@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuestros Servicios de Remodelación</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Script para iconos (Lucide Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* Estilo base para la fuente */
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8f8f8; /* Blanco Roto */
+      }
+      /* Colores personalizados para fácil referencia */
+      :root {
+        --azul-grisaceo: #2f4f4f;
+        --verde-salvia: #8fbc8f;
+        --terracota-suave: #cd853f;
+        --blanco-roto: #f8f8f8;
+      }
+      /* Clases de utilidad para colores (opcional, pero ayuda a la legibilidad) */
+      .bg-azul-grisaceo {
+        background-color: var(--azul-grisaceo);
+      }
+      .text-azul-grisaceo {
+        color: var(--azul-grisaceo);
+      }
+      .text-fondo-seccion {
+        color: var(--fondo-seccion);
+      }
+      .bg-verde-salvia {
+        background-color: var(--verde-salvia);
+      }
+      .hover\:bg-verde-salvia-dark:hover {
+        background-color: #7aa87a;
+      }
+      .text-verde-salvia {
+        color: var(--verde-salvia);
+      }
+      .bg-terracota-suave {
+        background-color: var(--terracota-suave);
+      }
+      .text-terracota-suave {
+        color: var(--terracota-suave);
+      }
+      .bg-blanco-roto {
+        background-color: var(--blanco-roto);
+      }
+      .text-blanco-roto {
+        color: var(--blanco-roto);
+      }
+
+      .section-title {
+        @apply text-3xl md:text-4xl font-bold text-azul-grisaceo text-center;
+      }
+      .section-subtitle {
+        @apply text-lg text-gray-600 text-center mt-2 max-w-3xl mx-auto;
+      }
+
+      /* Estilos para el efecto de hover en las tarjetas de servicio */
+      .service-card-image-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 0.75rem; /* rounded-xl */
+      }
+      .service-card-image {
+        width: 100%;
+        height: 200px; /* Altura fija para las imágenes */
+        object-fit: cover;
+        transition: transform 0.5s ease-in-out;
+      }
+      .service-card-overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(
+          47,
+          79,
+          79,
+          0.7
+        ); /* azul-grisaceo con opacidad */
+        display: flex;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+        border-radius: 0.75rem; /* rounded-xl */
+      }
+      .service-card-image-container:hover .service-card-image {
+        transform: scale(1.05);
+      }
+      .service-card-image-container:hover .service-card-overlay {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body class="text-gray-700">
+    <!-- Header / Navegación (replicado del original para consistencia) -->
+    <header class="bg-blanco-roto shadow-md sticky top-0 z-50">
+      <nav
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a href="#" class="text-2xl font-bold text-azul-grisaceo"
+          >Remodel<span class="text-terracota-suave">Home</span></a
+        >
+        <div class="hidden md:flex space-x-6 items-center">
+          <a
+            href="#servicios-remodelacion"
+            class="text-gray-600 hover:text-terracota-suave transition duration-300"
+            >Servicios</a
+          >
+          <a
+            href="#proyectos"
+            class="text-gray-600 hover:text-terracota-suave transition duration-300"
+            >Proyectos</a
+          >
+          <a
+            href="#nosotros"
+            class="text-gray-600 hover:text-terracota-suave transition duration-300"
+            >Nosotros</a
+          >
+          <a
+            href="#contacto"
+            class="bg-terracota-suave text-white py-2 px-4 rounded-lg hover:bg-opacity-90 transition duration-300"
+            >Contacto</a
+          >
+        </div>
+        <div class="md:hidden">
+          <button
+            id="mobile-menu-button"
+            class="text-gray-600 focus:outline-none"
+          >
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="relative h-[70vh] min-h-[500px] bg-cover bg-center text-white" style="background-image: url('https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=2127&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+        <div class="absolute inset-0 bg-black bg-opacity-50">
+            <div class="relative container mx-auto px-6 h-full flex flex-col justify-center items-center text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight"> Nuestros Servicios de Remodelación</h1>
+                <p class="mt-6 max-w-2xl text-lg md:text-xl">
+                     Desde una pequeña mejora hasta una transformación completa, nuestro
+                        equipo experto está listo para hacer realidad la casa de tus sueños.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#proyectos" class="bg-verde-salvia text-white py-3 px-8 rounded-lg text-lg font-semibold hover:bg-verde-salvia-dark transition duration-300 shadow-lg">
+                        Ver Proyectos
+                    </a>
+                    <a href="#contacto" class="bg-blanco-roto text-azul-grisaceo py-3 px-8 rounded-lg text-lg font-semibold hover:bg-gray-200 transition duration-300 shadow-lg">
+                        Solicitar Presupuesto Gratuito
+                    </a>
+                </div>
+            </div>
+      </section>
+      <!-- Sección: Nuestros Servicios de Remodelación -->
+      <section id="servicios-remodelacion" class="py-24">
+        <div class="container mx-auto px-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Bloque de Servicio: Remodelación de Cocinas -->
+            <div
+              class="bg-blanco-roto p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+            >
+              <div class="service-card-image-container mb-4">
+                <img
+                  src="https://placehold.co/600x400/8FBC8F/2F4F4F?text=Cocina+Moderna"
+                  alt="Remodelación de Cocinas"
+                  class="service-card-image rounded-xl"
+                />
+                <div class="service-card-overlay text-white text-center p-4">
+                  <p class="text-lg font-semibold">
+                    Diseño y funcionalidad en cada detalle.
+                  </p>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-azul-grisaceo mb-2">
+                Remodelación de Cocinas
+              </h3>
+              <p class="text-gray-600">
+                Diseñamos y construimos cocinas funcionales y estéticas,
+                optimizando cada espacio para tu disfrute. Creamos el corazón de
+                tu hogar.
+              </p>
+            </div>
+
+            <!-- Bloque de Servicio: Renovación de Baños -->
+            <div
+              class="bg-blanco-roto p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+            >
+              <div class="service-card-image-container mb-4">
+                <img
+                  src="https://placehold.co/600x400/CD853F/F8F8F8?text=Baño+Lujoso"
+                  alt="Renovación de Baños"
+                  class="service-card-image rounded-xl"
+                />
+                <div class="service-card-overlay text-white text-center p-4">
+                  <p class="text-lg font-semibold">
+                    Tu oasis personal de relajación.
+                  </p>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-azul-grisaceo mb-2">
+                Renovación de Baños
+              </h3>
+              <p class="text-gray-600">
+                Transformamos tu baño en un santuario personal, combinando
+                diseño moderno con funcionalidad superior para tu confort.
+              </p>
+            </div>
+
+            <!-- Bloque de Servicio: Instalación de Pisos de Madera -->
+            <div
+              class="bg-blanco-roto p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+            >
+              <div class="service-card-image-container mb-4">
+                <img
+                  src="https://placehold.co/600x400/2F4F4F/F8F8F8?text=Piso+Madera"
+                  alt="Pisos de Madera"
+                  class="service-card-image rounded-xl"
+                />
+                <div class="service-card-overlay text-white text-center p-4">
+                  <p class="text-lg font-semibold">
+                    Elegancia y calidez duradera.
+                  </p>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-azul-grisaceo mb-2">
+                Instalación de Pisos de Madera
+              </h3>
+              <p class="text-gray-600">
+                Añadimos calidez y valor a tu hogar con pisos de madera de alta
+                calidad. Ofrecemos instalación experta y acabados impecables.
+              </p>
+            </div>
+
+            <!-- Bloque de Servicio: Instalación de Pisos de Cerámica -->
+            <div
+              class="bg-blanco-roto p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+            >
+              <div class="service-card-image-container mb-4">
+                <img
+                  src="https://placehold.co/600x400/F5DEB3/2F4F4F?text=Piso+Ceramica"
+                  alt="Pisos de Cerámica"
+                  class="service-card-image rounded-xl"
+                />
+                <div class="service-card-overlay text-white text-center p-4">
+                  <p class="text-lg font-semibold">
+                    Durabilidad y estilo para cada espacio.
+                  </p>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-azul-grisaceo mb-2">
+                Instalación de Pisos de Cerámica
+              </h3>
+              <p class="text-gray-600">
+                Perfectos para áreas de alto tráfico y humedad, nuestros pisos
+                de cerámica combinan durabilidad con una estética moderna y
+                fácil mantenimiento.
+              </p>
+            </div>
+
+            <!-- Bloque de Servicio: Pintura Interior y Exterior -->
+            <div
+              class="bg-blanco-roto p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+            >
+              <div class="service-card-image-container mb-4">
+                <img
+                  src="https://placehold.co/600x400/8FBC8F/F8F8F8?text=Pintura+Hogar"
+                  alt="Pintura Profesional"
+                  class="service-card-image rounded-xl"
+                />
+                <div class="service-card-overlay text-white text-center p-4">
+                  <p class="text-lg font-semibold">
+                    Colores que transforman y protegen.
+                  </p>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-azul-grisaceo mb-2">
+                Pintura Profesional
+              </h3>
+              <p class="text-gray-600">
+                Renueva la apariencia de tu hogar con nuestros servicios de
+                pintura interior y exterior. Utilizamos productos de alta
+                calidad para un acabado duradero.
+              </p>
+            </div>
+
+            <!-- Bloque de Servicio: Construcción de Decks y Terrazas -->
+            <div
+              class="bg-blanco-roto p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+            >
+              <div class="service-card-image-container mb-4">
+                <img
+                  src="https://placehold.co/600x400/CD853F/2F4F4F?text=Deck+Exterior"
+                  alt="Decks y Terrazas"
+                  class="service-card-image rounded-xl"
+                />
+                <div class="service-card-overlay text-white text-center p-4">
+                  <p class="text-lg font-semibold">
+                    Espacios exteriores para disfrutar.
+                  </p>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-azul-grisaceo mb-2">
+                Construcción de Decks y Terrazas
+              </h3>
+              <p class="text-gray-600">
+                Creamos espacios exteriores funcionales y hermosos, perfectos
+                para el entretenimiento y la relajación. Diseños personalizados
+                para tu estilo de vida.
+              </p>
+            </div>
+
+            <!-- Bloque de Servicio: Instalación y Reemplazo de Ventanas -->
+            <div
+              class="bg-blanco-roto p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+            >
+              <div class="service-card-image-container mb-4">
+                <img
+                  src="https://placehold.co/600x400/2F4F4F/F8F8F8?text=Ventanas+Eficientes"
+                  alt="Ventanas"
+                  class="service-card-image rounded-xl"
+                />
+                <div class="service-card-overlay text-white text-center p-4">
+                  <p class="text-lg font-semibold">
+                    Eficiencia energética y estilo.
+                  </p>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-azul-grisaceo mb-2">
+                Instalación de Ventanas
+              </h3>
+              <p class="text-gray-600">
+                Mejora la eficiencia energética y la estética de tu hogar con
+                nuestras soluciones de ventanas. Instalación profesional para un
+                ajuste perfecto.
+              </p>
+            </div>
+
+            <!-- Bloque de Servicio: Instalación y Reemplazo de Puertas -->
+            <div
+              class="bg-blanco-roto p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+            >
+              <div class="service-card-image-container mb-4">
+                <img
+                  src="https://placehold.co/600x400/F5DEB3/2F4F4F?text=Puertas+Seguras"
+                  alt="Puertas"
+                  class="service-card-image rounded-xl"
+                />
+                <div class="service-card-overlay text-white text-center p-4">
+                  <p class="text-lg font-semibold">
+                    Seguridad y bienvenida a tu hogar.
+                  </p>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-azul-grisaceo mb-2">
+                Instalación de Puertas
+              </h3>
+              <p class="text-gray-600">
+                Desde puertas de entrada que causan impacto hasta puertas
+                interiores que definen espacios, ofrecemos soluciones de
+                instalación duraderas y elegantes.
+              </p>
+            </div>
+
+            <!-- Bloque de Servicio: Adiciones y Expansiones -->
+            <div
+              class="bg-blanco-roto p-6 rounded-xl shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+            >
+              <div class="service-card-image-container mb-4">
+                <img
+                  src="https://placehold.co/600x400/8FBC8F/2F4F4F?text=Expansion+Hogar"
+                  alt="Adiciones y Expansiones"
+                  class="service-card-image rounded-xl"
+                />
+                <div class="service-card-overlay text-white text-center p-4">
+                  <p class="text-lg font-semibold">
+                    Más espacio, más posibilidades.
+                  </p>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-azul-grisaceo mb-2">
+                Adiciones y Expansiones
+              </h3>
+              <p class="text-gray-600">
+                Expandimos tu hogar para que se adapte a tus necesidades
+                cambiantes. Creamos habitaciones adicionales, oficinas o
+                espacios de vida que se integran perfectamente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección: Llamada a la Acción -->
+      <section class="py-20 bg-terracota-suave text-white text-center">
+        <div class="container mx-auto px-6">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            ¿Listos para empezar tu proyecto?
+          </h2>
+          <p class="text-xl md:text-2xl mb-8">
+            Contáctanos hoy para una consulta gratuita y descubre cómo podemos
+            transformar tu hogar.
+          </p>
+          <a
+            href="#contacto"
+            class="bg-blanco-roto text-azul-grisaceo py-3 px-8 rounded-lg text-lg font-semibold hover:bg-gray-200 transition duration-300 shadow-lg"
+          >
+            Solicitar Consulta Gratuita
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (replicado del original para consistencia) -->
+    <footer id="contacto" class="bg-azul-grisaceo text-blanco-roto pt-16 pb-8">
+      <div class="container mx-auto px-6">
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left"
+        >
+          <div>
+            <h3 class="text-xl font-bold">
+              Remodel<span class="text-terracota-suave">Home</span>
+            </h3>
+            <p class="mt-2 text-gray-300">
+              Transformando espacios, mejorando vidas.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold">Contacto</h3>
+            <ul class="mt-2 space-y-1 text-gray-300">
+              <li>(123) 456-7890</li>
+              <li>contacto@remodelhome.com</li>
+              <li>123 Main St, Birmingham, AL</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold">Síguenos</h3>
+            <div class="flex justify-center md:justify-start space-x-4 mt-2">
+              <a
+                href="#"
+                class="text-gray-300 hover:text-terracota-suave transition duration-300"
+                ><i data-lucide="facebook" class="w-6 h-6"></i
+              ></a>
+              <a
+                href="#"
+                class="text-gray-300 hover:text-terracota-suave transition duration-300"
+                ><i data-lucide="instagram" class="w-6 h-6"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-400 text-sm"
+        >
+          &copy; 2024 RemodelHome. Todos los derechos reservados.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+      // Script para el botón del menú móvil (si se desea implementar)
+      document.addEventListener("DOMContentLoaded", () => {
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        // Aquí puedes agregar la lógica para mostrar/ocultar un menú móvil
+        // Por ejemplo:
+        // mobileMenuButton.addEventListener('click', () => {
+        //     const mobileMenu = document.getElementById('mobile-menu'); // Asume que tienes un div para el menú móvil
+        //     mobileMenu.classList.toggle('hidden');
+        // });
+      });
+    </script>
+  </body>
+</html>

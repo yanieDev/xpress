@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transformamos tu Hogar - Expertos en Remodelación</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Script para iconos (Lucide Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Estilo base para la fuente */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F8F8; /* Blanco Roto */
+        }
+        /* Colores personalizados para fácil referencia */
+        :root {
+            --azul-grisaceo: #2F4F4F;
+            --fondo-seccion: #F9FAFB; /* Gris Claro Neutro */
+            --verde-salvia: #8FBC8F;
+            --terracota-suave: #CD853F;
+            --blanco-roto: #F8F8F8;
+        }
+        /* Clases de utilidad para colores (opcional, pero ayuda a la legibilidad) */
+        .bg-azul-grisaceo { background-color: var(--azul-grisaceo); }
+        .text-azul-grisaceo { color: var(--azul-grisaceo); }
+        .bg-fondo-seccion { background-color: var(--fondo-seccion); }
+        .text-fondo-seccion { color: var(--fondo-seccion); }
+        .bg-verde-salvia { background-color: var(--verde-salvia); }
+        .hover\:bg-verde-salvia-dark:hover { background-color: #7aa87a; }
+        .text-verde-salvia { color: var(--verde-salvia); }
+        .bg-terracota-suave { background-color: var(--terracota-suave); }
+        .text-terracota-suave { color: var(--terracota-suave); }
+        .bg-blanco-roto { background-color: var(--blanco-roto); }
+        .text-blanco-roto { color: var(--blanco-roto); }
+
+        .section-title {
+            @apply text-3xl md:text-4xl font-bold text-azul-grisaceo text-center;
+        }
+        .section-subtitle {
+            @apply text-lg text-gray-600 text-center mt-2 max-w-3xl mx-auto;
+        }
+
+        /* Estilos para el modal/lightbox */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem; /* rounded-lg */
+            max-width: 960px; /* max-w-4xl */
+            width: 90%; /* w-11/12 */
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Header / Navegación -->
+    <header class="bg-blanco-roto shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-azul-grisaceo">Remodel<span class="text-terracota-suave">Home</span></a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#servicios" class="text-gray-600 hover:text-terracota-suave transition duration-300">Servicios</a>
+                <a href="#proyectos" class="text-gray-600 hover:text-terracota-suave transition duration-300">Proyectos</a>
+                <a href="#nosotros" class="text-gray-600 hover:text-terracota-suave transition duration-300">Nosotros</a>
+                <a href="#contacto" class="bg-terracota-suave text-white py-2 px-4 rounded-lg hover:bg-opacity-90 transition duration-300">Contacto</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="md:hidden hidden fixed inset-0 bg-black bg-opacity-75 z-40">
+            <div class="bg-blanco-roto w-64 h-full absolute right-0 top-0 shadow-lg p-6">
+                <button id="close-mobile-menu" class="absolute top-4 right-4 text-gray-600 focus:outline-none">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                <nav class="flex flex-col space-y-4 mt-12">
+                    <a href="#servicios" class="text-gray-800 hover:text-terracota-suave transition duration-300 text-lg">Servicios</a>
+                    <a href="#proyectos" class="text-gray-800 hover:text-terracota-suave transition duration-300 text-lg">Proyectos</a>
+                    <a href="#nosotros" class="text-gray-800 hover:text-terracota-suave transition duration-300 text-lg">Nosotros</a>
+                    <a href="#contacto" class="bg-terracota-suave text-white py-2 px-4 rounded-lg text-lg text-center hover:bg-opacity-90 transition duration-300">Contacto</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-[70vh] min-h-[500px] bg-cover bg-center text-white" style="background-image: url('https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=2127&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+            <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            <div class="relative container mx-auto px-6 h-full flex flex-col justify-center items-center text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Transformamos tu Hogar</h1>
+                <p class="text-2xl md:text-3xl font-light mt-2">Remodelaciones Expertas en Alabama y más allá.</p>
+                <p class="mt-6 max-w-2xl text-lg md:text-xl">
+                    Diseño, calidad y funcionalidad para cada espacio. Cocinas, baños, pisos, adiciones y más.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#proyectos" class="bg-verde-salvia text-white py-3 px-8 rounded-lg text-lg font-semibold hover:bg-verde-salvia-dark transition duration-300 shadow-lg">
+                        Ver Proyectos
+                    </a>
+                    <a href="#contacto" class="bg-blanco-roto text-azul-grisaceo py-3 px-8 rounded-lg text-lg font-semibold hover:bg-gray-200 transition duration-300 shadow-lg">
+                        Solicitar Presupuesto Gratuito
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Nosotros (Nuestra Historia y Compromiso) -->
+        <section id="nosotros" class="py-24 bg-blanco-roto">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-azul-grisaceo">Nuestra Historia y Compromiso</h2>
+                    <p class="mt-4 text-xl text-gray-500 max-w-3xl mx-auto">
+                        En RemodelHome, nos dedicamos a transformar tus ideas en espacios habitables y hermosos. Nuestra misión es superar tus expectativas con cada remodelación.
+                    </p>
+                </div>
+
+                <!-- Nuestra Misión/Visión -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold text-azul-grisaceo text-center mb-8">Nuestra Misión y Visión</h3>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            En RemodelHome, nuestra misión es transformar tus sueños en realidad, creando espacios funcionales y estéticamente agradables que mejoren tu calidad de vida. Nos esforzamos por ser líderes en la industria de la remodelación, reconocidos por nuestra excelencia, innovación y el compromiso inquebrantable con la satisfacción del cliente. Visualizamos hogares donde cada rincón refleja la personalidad y las necesidades de sus habitantes, construidos con la más alta calidad y un servicio transparente.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Nuestro Equipo (Opcional - Placeholder) -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold text-azul-grisaceo text-center mb-8">Conoce a Nuestro Equipo</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+                            <img src="https://placehold.co/150x150/8FBC8F/2F4F4F?text=Juan" alt="" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-md">
+                            <h4 class="text-xl font-bold text-azul-grisaceo">Juan Pérez</h4>
+                            <p class="text-terracota-suave">Fundador & CEO</p>
+                            <p class="mt-2 text-gray-600 text-sm">Con más de 20 años de experiencia en diseño y construcción.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+                            <img src="https://placehold.co/150x150/CD853F/F8F8F8?text=Maria" alt="" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-md">
+                            <h4 class="text-xl font-bold text-azul-grisaceo">María Gómez</h4>
+                            <p class="text-terracota-suave">Diseñadora Principal</p>
+                            <p class="mt-2 text-gray-600 text-sm">Experta en crear espacios estéticos y funcionales.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+                            <img src="https://placehold.co/150x150/2F4F4F/F8F8F8?text=Carlos" alt="" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-md">
+                            <h4 class="text-xl font-bold text-azul-grisaceo">Carlos Ruiz</h4>
+                            <p class="text-terracota-suave">Jefe de Proyectos</p>
+                            <p class="mt-2 text-gray-600 text-sm">Garantiza la ejecución impecable de cada obra.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Valores -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold text-azul-grisaceo text-center mb-8">Nuestros Valores Fundamentales</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-white p-6 rounded-xl shadow-lg text-center border-t-4 border-verde-salvia">
+                            <div class="inline-flex items-center justify-center h-16 w-16 mb-4 rounded-full bg-verde-salvia bg-opacity-10">
+                                <i data-lucide="lightbulb" class="h-8 w-8 text-verde-salvia"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-azul-grisaceo">Innovación</h4>
+                            <p class="mt-2 text-gray-600 text-sm">Siempre buscando las mejores soluciones y tendencias.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg text-center border-t-4 border-verde-salvia">
+                            <div class="inline-flex items-center justify-center h-16 w-16 mb-4 rounded-full bg-verde-salvia bg-opacity-10">
+                                <i data-lucide="gem" class="h-8 w-8 text-verde-salvia"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-azul-grisaceo">Calidad</h4>
+                            <p class="mt-2 text-gray-600 text-sm">Materiales duraderos y acabados de primera.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg text-center border-t-4 border-verde-salvia">
+                            <div class="inline-flex items-center justify-center h-16 w-16 mb-4 rounded-full bg-verde-salvia bg-opacity-10">
+                                <i data-lucide="user-check" class="h-8 w-8 text-verde-salvia"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-azul-grisaceo">Satisfacción del Cliente</h4>
+                            <p class="mt-2 text-gray-600 text-sm">Tu felicidad es nuestra prioridad número uno.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg text-center border-t-4 border-verde-salvia">
+                            <div class="inline-flex items-center justify-center h-16 w-16 mb-4 rounded-full bg-verde-salvia bg-opacity-10">
+                                <i data-lucide="clipboard-check" class="h-8 w-8 text-verde-salvia"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-azul-grisaceo">Transparencia</h4>
+                            <p class="mt-2 text-gray-600 text-sm">Comunicación clara y honesta en cada paso.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historia de la Empresa -->
+                <div>
+                    <h3 class="text-3xl font-bold text-azul-grisaceo text-center mb-8">Nuestra Historia</h3>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            Fundada en 2008 con la visión de ofrecer remodelaciones de primera clase en el sur de EE. UU., RemodelHome ha crecido de ser un pequeño equipo local a una empresa reconocida por su artesanía excepcional y su enfoque centrado en el cliente. A lo largo de los años, hemos completado cientos de proyectos, desde pequeñas renovaciones hasta grandes adiciones, siempre manteniendo nuestro compromiso con la calidad y la integridad. Nos enorgullece el camino recorrido y esperamos seguir construyendo sueños para muchas familias más.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Existing Reasons (now part of the "About Us" section) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                    <!-- Razón 1: Experiencia -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border-t-4 border-terracota-suave">
+                        <div class="inline-flex items-center justify-center h-20 w-20 mb-6 rounded-full bg-terracota-suave bg-opacity-10">
+                            <i data-lucide="award" class="h-10 w-10 text-terracota-suave"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Experiencia Comprobada</h3>
+                        <p class="mt-2 text-gray-600">Cientos de proyectos exitosos y clientes satisfechos nos respaldan.</p>
+                    </div>
+                    <!-- Razón 2: Calidad -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border-t-4 border-terracota-suave">
+                        <div class="inline-flex items-center justify-center h-20 w-20 mb-6 rounded-full bg-terracota-suave bg-opacity-10">
+                           <i data-lucide="shield-check" class="h-10 w-10 text-terracota-suave"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Calidad Garantizada</h3>
+                        <p class="mt-2 text-gray-600">Utilizamos los mejores materiales y mano de obra experta en cada detalle.</p>
+                    </div>
+                    <!-- Razón 3: Confianza -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border-t-4 border-terracota-suave">
+                        <div class="inline-flex items-center justify-center h-20 w-20 mb-6 rounded-full bg-terracota-suave bg-opacity-10">
+                           <i data-lucide="handshake" class="h-10 w-10 text-terracota-suave"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Confianza y Transparencia</h3>
+                        <p class="mt-2 text-gray-600">Comunicación constante y presupuestos claros desde el inicio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonios -->
+        <section class="py-20 bg-azul-grisaceo text-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-white">Lo Que Dicen Nuestros Clientes</h2>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonio 1 -->
+                    <div class="bg-white bg-opacity-10 p-8 rounded-lg">
+                        <p class="italic">"¡El equipo transformó nuestra cocina! Superaron nuestras expectativas. Profesionales, puntuales y un trabajo impecable. ¡Totalmente recomendados!"</p>
+                        <div class="flex items-center mt-6">
+                            <img class="w-12 h-12 rounded-full object-cover" src="https://placehold.co/100x100/F5DEB3/2F4F4F?text=JS" alt="Foto de cliente">
+                            <div class="ml-4">
+                                <p class="font-bold">John & Sarah</p>
+                                <p class="text-sm text-gray-300">Birmingham, AL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonio 2 -->
+                    <div class="bg-white bg-opacity-10 p-8 rounded-lg">
+                        <p class="italic">"No podríamos estar más felices con nuestro nuevo baño. Es exactamente lo que soñamos. Gracias por su paciencia y atención al detalle."</p>
+                        <div class="flex items-center mt-6">
+                            <img class="w-12 h-12 rounded-full object-cover" src="https://placehold.co/100x100/8FBC8F/2F4F4F?text=MD" alt="Foto de cliente">
+                            <div class="ml-4">
+                                <p class="font-bold">Michael D.</p>
+                                <p class="text-sm text-gray-300">Nashville, TN</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonio 3 -->
+                    <div class="bg-white bg-opacity-10 p-8 rounded-lg">
+                        <p class="italic">"Desde la primera llamada hasta la limpieza final, el servicio fue excepcional. Nuestro nuevo piso de madera es espectacular. ¡Gran trabajo!"</p>
+                        <div class="flex items-center mt-6">
+                            <img class="w-12 h-12 rounded-full object-cover" src="https://placehold.co/100x100/CD853F/F8F8F8?text=LW" alt="Foto de cliente">
+                            <div class="ml-4">
+                                <p class="font-bold">Laura W.</p>
+                                <p class="text-sm text-gray-300">Atlanta, GA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Área de Servicio -->
+        <section id="area-servicio" class="py-20 bg-blanco-roto">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="section-title text-left">Nuestra Área de Servicio</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Orgullosamente sirviendo a todo el estado de Alabama, y áreas selectas en Nashville, TN y Georgia.
+                    </p>
+                    <div class="mt-6 grid grid-cols-2 gap-4 text-gray-700">
+                        <div>
+                            <h4 class="font-bold text-terracota-suave">Alabama</h4>
+                            <ul class="list-disc list-inside ml-2 mt-2">
+                                <li>Birmingham</li>
+                                <li>Montgomery</li>
+                                <li>Huntsville</li>
+                                <li>Mobile</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-terracota-suave">Tennessee</h4>
+                            <ul class="list-disc list-inside ml-2 mt-2">
+                                <li>Nashville</li>
+                                <li>Franklin</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-terracota-suave">Georgia</h4>
+                            <ul class="list-disc list-inside ml-2 mt-2">
+                                <li>Atlanta</li>
+                                <li>Marietta</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://placehold.co/600x400/FAF0E6/2F4F4F?text=Mapa+Estilizado" alt="Mapa del área de servicio" class="rounded-lg shadow-lg w-full h-auto">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-azul-grisaceo text-blanco-roto pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-xl font-bold">Remodel<span class="text-terracota-suave">Home</span></h3>
+                    <p class="mt-2 text-gray-300">Transformando espacios, mejorando vidas.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Contacto</h3>
+                    <ul class="mt-2 space-y-1 text-gray-300">
+                        <li>(123) 456-7890</li>
+                        <li>contacto@remodelhome.com</li>
+                        <li>123 Main St, Birmingham, AL</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Síguenos</h3>
+                    <div class="flex justify-center md:justify-start space-x-4 mt-2">
+                        <a href="#" class="text-gray-300 hover:text-terracota-suave transition duration-300"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-terracota-suave transition duration-300"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-400 text-sm">
+                &copy; 2024 RemodelHome. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Modal para Detalles del Proyecto -->
+    <div id="project-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-700 hover:text-gray-900 text-3xl focus:outline-none">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <h3 id="modal-project-title" class="text-3xl font-bold text-azul-grisaceo mb-4"></h3>
+            <p id="modal-project-description" class="text-gray-700 mb-6"></p>
+            <div id="modal-project-details" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-600 mb-6">
+                <div><strong>Ubicación:</strong> <span id="modal-project-location"></span></div>
+                <div><strong>Tipo de Remodelación:</strong> <span id="modal-project-type"></span></div>
+                <div class="md:col-span-2"><strong>Materiales Usados:</strong> <span id="modal-project-materials"></span></div>
+            </div>
+            <div id="modal-project-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Las imágenes de la galería se cargarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeMobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Project Data (Mock Data)
+        const projects = [
+            {
+                id: 'cocina-moderna-birmingham',
+                title: 'Cocina Moderna en Birmingham',
+                category: 'cocinas',
+                description: 'Transformación completa de una cocina antigua en un espacio moderno y funcional. Se optimizó el espacio, se instalaron encimeras de cuarzo y gabinetes a medida, y se mejoró la iluminación para crear un ambiente acogedor y eficiente.',
+                location: 'Birmingham, AL',
+                type: 'Remodelación de Cocina',
+                materials: 'Gabinetes de madera, encimeras de cuarzo, electrodomésticos de acero inoxidable, iluminación LED.',
+                mainImage: 'https://images.unsplash.com/photo-1600607687939-ce82117c8736?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                galleryImages: [
+                    'https://images.unsplash.com/photo-1600607687939-ce82117c8736?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1618044738740-109062362b16?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1598075308552-c38a42761619?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+                ]
+            },
+            {
+                id: 'bano-oasis-nashville',
+                title: 'Baño Oasis en Nashville',
+                category: 'banos',
+                description: 'Diseño y construcción de un baño principal tipo spa. Se instaló una ducha a ras de suelo con azulejos de mármol, una bañera independiente y un tocador doble con acabados de lujo.',
+                location: 'Nashville, TN',
+                type: 'Remodelación de Baño',
+                materials: 'Azulejos de mármol, grifería negra mate, bañera independiente, iluminación empotrada.',
+                mainImage: 'https://images.unsplash.com/photo-1580662365261-2a673b22e11d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                galleryImages: [
+                    'https://images.unsplash.com/photo-1580662365261-2a673b22e11d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1580662365261-2a673b22e11d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1580662365261-2a673b22e11d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+                ]
+            },
+            {
+                id: 'pisos-madera-huntsville',
+                title: 'Instalación de Pisos de Madera en Huntsville',
+                category: 'pisos',
+                description: 'Renovación de pisos en toda la planta baja con madera de ingeniería de alta calidad. El proyecto incluyó la preparación del subsuelo y la instalación experta para un acabado duradero y estético.',
+                location: 'Huntsville, AL',
+                type: 'Instalación de Pisos',
+                materials: 'Madera de ingeniería de roble, sellador de poliuretano.',
+                mainImage: 'https://images.unsplash.com/photo-1517706346296-6d655f464047?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                galleryImages: [
+                    'https://images.unsplash.com/photo-1517706346296-6d655f464047?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1517706346296-6d655f464047?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1517706346296-6d655f464047?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+                ]
+            },
+            {
+                id: 'adicion-espacio-movil',
+                title: 'Adición de Espacio en Mobile',
+                category: 'adiciones',
+                description: 'Construcción de una nueva habitación familiar adjunta a la casa existente. El diseño se integró perfectamente con la arquitectura original, añadiendo un valioso espacio habitable.',
+                location: 'Mobile, AL',
+                type: 'Adición de Habitación',
+                materials: 'Estructura de madera, revestimiento de ladrillo, ventanas de doble panel, tejas de asfalto.',
+                mainImage: 'https://images.unsplash.com/photo-1582268482736-ad2006191f69?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                galleryImages: [
+                    'https://images.unsplash.com/photo-1582268482736-ad2006191f69?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1582268482736-ad2006191f69?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1582268482736-ad2006191f69?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+                ]
+            },
+            {
+                id: 'pintura-exterior-atlanta',
+                title: 'Pintura Exterior en Atlanta',
+                category: 'pintura',
+                description: 'Renovación completa de la pintura exterior de una casa residencial, incluyendo preparación de superficies, reparación de pequeños daños y aplicación de pintura de alta durabilidad para un acabado impecable y protección contra los elementos.',
+                location: 'Atlanta, GA',
+                type: 'Pintura Exterior',
+                materials: 'Pintura acrílica exterior de alta calidad, sellador de silicona.',
+                mainImage: 'https://images.unsplash.com/photo-1563298723-dcfc189e35f9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                galleryImages: [
+                    'https://images.unsplash.com/photo-1563298723-dcfc189e35f9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1563298723-dcfc189e35f9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1563298723-dcfc189e35f9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+                ]
+            },
+            {
+                id: 'terraza-madera-montgomery',
+                title: 'Construcción de Terraza en Montgomery',
+                category: 'exteriores',
+                description: 'Diseño y construcción de una amplia terraza de madera con pérgola, ideal para el entretenimiento al aire libre. Se utilizaron maderas tratadas para garantizar durabilidad y resistencia a la intemperie.',
+                location: 'Montgomery, AL',
+                type: 'Construcción de Exteriores',
+                materials: 'Madera de pino tratada a presión, tornillos de acero inoxidable, sellador de madera.',
+                mainImage: 'https://images.unsplash.com/photo-1510465225301-525916328329?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                galleryImages: [
+                    'https://images.unsplash.com/photo-1510465225301-525916328329?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1510465225301-525916328329?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                    'https://images.unsplash.com/photo-1510465225301-525916328329?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+                ]
+            }
+        ];
+
+        const projectGrid = document.getElementById('project-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectModal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalProjectTitle = document.getElementById('modal-project-title');
+        const modalProjectDescription = document.getElementById('modal-project-description');
+        const modalProjectLocation = document.getElementById('modal-project-location');
+        const modalProjectType = document.getElementById('modal-project-type');
+        const modalProjectMaterials = document.getElementById('modal-project-materials');
+        const modalProjectGallery = document.getElementById('modal-project-gallery');
+
+        let currentFilter = 'all';
+
+        // Function to render projects based on the current filter
+        function renderProjects() {
+            projectGrid.innerHTML = ''; // Clear existing projects
+
+            const filteredProjects = currentFilter === 'all'
+                ? projects
+                : projects.filter(project => project.category === currentFilter);
+
+            filteredProjects.forEach(project => {
+                const projectElement = document.createElement('div');
+                projectElement.classList.add('group', 'relative', 'overflow-hidden', 'rounded-xl', 'shadow-lg', 'cursor-pointer', 'transition-all', 'duration-300', 'hover:shadow-2xl', 'hover:-translate-y-1');
+                projectElement.dataset.projectId = project.id; // Store project ID for modal
+
+                projectElement.innerHTML = `
+                    <img src="${project.mainImage}" alt="${project.title}" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105 rounded-xl">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-white text-xl font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl">
+                        ${project.title}
+                    </div>
+                `;
+                projectGrid.appendChild(projectElement);
+            });
+
+            // Re-create Lucide icons after new elements are added
+            lucide.createIcons();
+        }
+
+        // Event listeners for filter buttons
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove 'active' class from all buttons
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-terracota-suave', 'text-white', 'active');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                });
+
+                // Add 'active' class to the clicked button
+                button.classList.add('bg-terracota-suave', 'text-white', 'active');
+                button.classList.remove('bg-gray-200', 'text-gray-700');
+
+                currentFilter = button.dataset.filter;
+                renderProjects(); // Re-render projects with the new filter
+            });
+        });
+
+        // Function to open the project modal
+        function openProjectModal(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (project) {
+                modalProjectTitle.textContent = project.title;
+                modalProjectDescription.textContent = project.description;
+                modalProjectLocation.textContent = project.location;
+                modalProjectType.textContent = project.type;
+                modalProjectMaterials.textContent = project.materials;
+
+                modalProjectGallery.innerHTML = ''; // Clear previous gallery images
+                project.galleryImages.forEach(imageUrl => {
+                    const imgElement = document.createElement('img');
+                    imgElement.src = imageUrl;
+                    imgElement.alt = project.title;
+                    imgElement.classList.add('w-full', 'h-auto', 'rounded-lg', 'shadow-md', 'object-cover');
+                    modalProjectGallery.appendChild(imgElement);
+                });
+
+                projectModal.classList.add('open');
+                lucide.createIcons(); // Re-create icons in the modal
+            }
+        }
+
+        // Function to close the project modal
+        function closeProjectModal() {
+            projectModal.classList.remove('open');
+        }
+
+        // Event listener for clicking on project thumbnails
+        projectGrid.addEventListener('click', (event) => {
+            const projectElement = event.target.closest('[data-project-id]');
+            if (projectElement) {
+                openProjectModal(projectElement.dataset.projectId);
+            }
+        });
+
+        // Event listener for closing the modal
+        closeModalBtn.addEventListener('click', closeProjectModal);
+
+        // Close modal when clicking outside the content
+        projectModal.addEventListener('click', (event) => {
+            if (event.target === projectModal) {
+                closeProjectModal();
+            }
+        });
+
+        // Initial render of projects when the page loads
+        document.addEventListener('DOMContentLoaded', renderProjects);
+    </script>
+
+</body>
+</html>

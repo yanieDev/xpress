@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transformamos tu Hogar - Expertos en Remodelación</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Script para iconos (Lucide Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+
+    <style>
+        /* Estilo base para la fuente */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F8F8; /* Blanco Roto */
+        }
+        /* Colores personalizados para fácil referencia */
+        :root {
+            --azul-grisaceo: #2F4F4F;
+            --fondo-seccion: #F9FAFB; /* Gris Claro Neutro */
+            --verde-salvia: #8FBC8F;
+            --terracota-suave: #CD853F;
+            --blanco-roto: #F8F8F8;
+        }
+        /* Clases de utilidad para colores (opcional, pero ayuda a la legibilidad) */
+        .bg-azul-grisaceo { background-color: var(--azul-grisaceo); }
+        .text-azul-grisaceo { color: var(--azul-grisaceo); }
+        .bg-fondo-seccion { background-color: var(--fondo-seccion); }
+        .text-fondo-seccion { color: var(--fondo-seccion); }
+        .bg-verde-salvia { background-color: var(--verde-salvia); }
+        .hover\:bg-verde-salvia-dark:hover { background-color: #7aa87a; }
+        .text-verde-salvia { color: var(--verde-salvia); }
+        .bg-terracota-suave { background-color: var(--terracota-suave); }
+        .text-terracota-suave { color: var(--terracota-suave); }
+        .bg-blanco-roto { background-color: var(--blanco-roto); }
+        .text-blanco-roto { color: var(--blanco-roto); }
+
+        .section-title {
+            @apply text-3xl md:text-4xl font-bold text-azul-grisaceo text-center;
+        }
+        .section-subtitle {
+            @apply text-lg text-gray-600 text-center mt-2 max-w-3xl mx-auto;
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Header / Navegación -->
+    <header class="bg-blanco-roto shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-azul-grisaceo">Remodel<span class="text-terracota-suave">Home</span></a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#servicios" class="text-gray-600 hover:text-terracota-suave transition duration-300">Servicios</a>
+                <a href="#proyectos" class="text-gray-600 hover:text-terracota-suave transition duration-300">Proyectos</a>
+                <a href="#nosotros" class="text-gray-600 hover:text-terracota-suave transition duration-300">Nosotros</a>
+                <a href="#contacto" class="bg-terracota-suave text-white py-2 px-4 rounded-lg hover:bg-opacity-90 transition duration-300">Contacto</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-[70vh] min-h-[500px] bg-cover bg-center text-white" style="background-image: url('https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=2127&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+            <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            <div class="relative container mx-auto px-6 h-full flex flex-col justify-center items-center text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Transformamos tu Hogar</h1>
+                <p class="text-2xl md:text-3xl font-light mt-2">Remodelaciones Expertas en Alabama y más allá.</p>
+                <p class="mt-6 max-w-2xl text-lg md:text-xl">
+                    Diseño, calidad y funcionalidad para cada espacio. Cocinas, baños, pisos, adiciones y más.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#proyectos" class="bg-verde-salvia text-white py-3 px-8 rounded-lg text-lg font-semibold hover:bg-verde-salvia-dark transition duration-300 shadow-lg">
+                        Ver Proyectos
+                    </a>
+                    <a href="#contacto" class="bg-blanco-roto text-azul-grisaceo py-3 px-8 rounded-lg text-lg font-semibold hover:bg-gray-200 transition duration-300 shadow-lg">
+                        Solicitar Presupuesto Gratuito
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nuestros Servicios -->
+        <section id="servicios" class="py-24 bg-fondo-seccion">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                     <h2 class="text-4xl md:text-5xl font-extrabold text-azul-grisaceo">Nuestros Servicios</h2>
+                     <p class="mt-4 text-xl text-gray-500 max-w-3xl mx-auto">
+                         Desde la primera idea hasta el último detalle, ofrecemos soluciones completas para renovar tu hogar.
+                     </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Servicio 1: Cocinas -->
+                    <div class="bg-blanco-roto p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+                        <div class="inline-flex items-center justify-center h-16 w-16 mb-6 rounded-full bg-verde-salvia">
+                           <i data-lucide="utensils-crossed" class="h-8 w-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Cocinas</h3>
+                        <p class="mt-2 text-gray-600">Diseño y renovación de cocinas funcionales y modernas.</p>
+                    </div>
+                    <!-- Servicio 2: Baños -->
+                    <div class="bg-blanco-roto p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+                        <div class="inline-flex items-center justify-center h-16 w-16 mb-6 rounded-full bg-verde-salvia">
+                           <i data-lucide="bath" class="h-8 w-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Baños</h3>
+                        <p class="mt-2 text-gray-600">Transformamos tu baño en un oasis de relajación y estilo.</p>
+                    </div>
+                    <!-- Servicio 3: Pisos -->
+                    <div class="bg-blanco-roto p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+                        <div class="inline-flex items-center justify-center h-16 w-16 mb-6 rounded-full bg-verde-salvia">
+                           <i data-lucide="layers" class="h-8 w-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Pisos</h3>
+                        <p class="mt-2 text-gray-600">Instalación de madera, cerámica, vinilo y más.</p>
+                    </div>
+                    <!-- Servicio 4: Adiciones -->
+                    <div class="bg-blanco-roto p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+                        <div class="inline-flex items-center justify-center h-16 w-16 mb-6 rounded-full bg-verde-salvia">
+                           <i data-lucide="home-plus" class="h-8 w-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Adiciones</h3>
+                        <p class="mt-2 text-gray-600">Expandimos tu hogar para que se adapte a tus necesidades.</p>
+                    </div>
+                    <!-- Servicio 5: Pintura -->
+                    <div class="bg-blanco-roto p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+                        <div class="inline-flex items-center justify-center h-16 w-16 mb-6 rounded-full bg-verde-salvia">
+                           <i data-lucide="paintbrush" class="h-8 w-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Pintura Profesional</h3>
+                        <p class="mt-2 text-gray-600">Colores y acabados que dan vida y protegen tus paredes.</p>
+                    </div>
+                    <!-- Servicio 6: Terrazas y Patios -->
+                    <div class="bg-blanco-roto p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+                        <div class="inline-flex items-center justify-center h-16 w-16 mb-6 rounded-full bg-verde-salvia">
+                           <i data-lucide="awning" class="h-8 w-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Terrazas y Patios</h3>
+                        <p class="mt-2 text-gray-600">Creamos espacios exteriores perfectos para relajarse y disfrutar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Por qué Elegirnos -->
+        <section id="nosotros" class="py-24 bg-blanco-roto">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-azul-grisaceo">¿Por Qué Elegirnos?</h2>
+                    <p class="mt-4 text-xl text-gray-500 max-w-3xl mx-auto">
+                        Más de 15 años transformando hogares con experiencia, compromiso y atención personalizada.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Razón 1: Experiencia -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border-t-4 border-terracota-suave">
+                        <div class="inline-flex items-center justify-center h-20 w-20 mb-6 rounded-full bg-terracota-suave bg-opacity-10">
+                            <i data-lucide="award" class="h-10 w-10 text-terracota-suave"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Experiencia Comprobada</h3>
+                        <p class="mt-2 text-gray-600">Cientos de proyectos exitosos y clientes satisfechos nos respaldan.</p>
+                    </div>
+                    <!-- Razón 2: Calidad -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border-t-4 border-terracota-suave">
+                        <div class="inline-flex items-center justify-center h-20 w-20 mb-6 rounded-full bg-terracota-suave bg-opacity-10">
+                           <i data-lucide="shield-check" class="h-10 w-10 text-terracota-suave"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Calidad Garantizada</h3>
+                        <p class="mt-2 text-gray-600">Utilizamos los mejores materiales y mano de obra experta en cada detalle.</p>
+                    </div>
+                    <!-- Razón 3: Confianza -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border-t-4 border-terracota-suave">
+                        <div class="inline-flex items-center justify-center h-20 w-20 mb-6 rounded-full bg-terracota-suave bg-opacity-10">
+                           <i data-lucide="handshake" class="h-10 w-10 text-terracota-suave"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-azul-grisaceo">Confianza y Transparencia</h3>
+                        <p class="mt-2 text-gray-600">Comunicación constante y presupuestos claros desde el inicio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonios -->
+        <section class="py-20 bg-azul-grisaceo text-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-white">Lo Que Dicen Nuestros Clientes</h2>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonio 1 -->
+                    <div class="bg-white bg-opacity-10 p-8 rounded-lg">
+                        <p class="italic">"¡El equipo transformó nuestra cocina! Superaron nuestras expectativas. Profesionales, puntuales y un trabajo impecable. ¡Totalmente recomendados!"</p>
+                        <div class="flex items-center mt-6">
+                            <img class="w-12 h-12 rounded-full object-cover" src="https://placehold.co/100x100/F5DEB3/2F4F4F?text=JS" alt="Foto de cliente">
+                            <div class="ml-4">
+                                <p class="font-bold">John & Sarah</p>
+                                <p class="text-sm text-gray-300">Birmingham, AL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonio 2 -->
+                    <div class="bg-white bg-opacity-10 p-8 rounded-lg">
+                        <p class="italic">"No podríamos estar más felices con nuestro nuevo baño. Es exactamente lo que soñamos. Gracias por su paciencia y atención al detalle."</p>
+                        <div class="flex items-center mt-6">
+                            <img class="w-12 h-12 rounded-full object-cover" src="https://placehold.co/100x100/8FBC8F/2F4F4F?text=MD" alt="Foto de cliente">
+                            <div class="ml-4">
+                                <p class="font-bold">Michael D.</p>
+                                <p class="text-sm text-gray-300">Nashville, TN</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonio 3 -->
+                    <div class="bg-white bg-opacity-10 p-8 rounded-lg">
+                        <p class="italic">"Desde la primera llamada hasta la limpieza final, el servicio fue excepcional. Nuestro nuevo piso de madera es espectacular. ¡Gran trabajo!"</p>
+                        <div class="flex items-center mt-6">
+                            <img class="w-12 h-12 rounded-full object-cover" src="https://placehold.co/100x100/CD853F/F8F8F8?text=LW" alt="Foto de cliente">
+                            <div class="ml-4">
+                                <p class="font-bold">Laura W.</p>
+                                <p class="text-sm text-gray-300">Atlanta, GA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Área de Servicio -->
+        <section id="area-servicio" class="py-20 bg-blanco-roto">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="section-title text-left">Nuestra Área de Servicio</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Orgullosamente sirviendo a todo el estado de Alabama, y áreas selectas en Nashville, TN y Georgia.
+                    </p>
+                    <div class="mt-6 grid grid-cols-2 gap-4 text-gray-700">
+                        <div>
+                            <h4 class="font-bold text-terracota-suave">Alabama</h4>
+                            <ul class="list-disc list-inside ml-2 mt-2">
+                                <li>Birmingham</li>
+                                <li>Montgomery</li>
+                                <li>Huntsville</li>
+                                <li>Mobile</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-terracota-suave">Tennessee</h4>
+                            <ul class="list-disc list-inside ml-2 mt-2">
+                                <li>Nashville</li>
+                                <li>Franklin</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-terracota-suave">Georgia</h4>
+                            <ul class="list-disc list-inside ml-2 mt-2">
+                                <li>Atlanta</li>
+                                <li>Marietta</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://placehold.co/600x400/FAF0E6/2F4F4F?text=Mapa+Estilizado" alt="Mapa del área de servicio" class="rounded-lg shadow-lg w-full h-auto">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-azul-grisaceo text-blanco-roto pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-xl font-bold">Remodel<span class="text-terracota-suave">Home</span></h3>
+                    <p class="mt-2 text-gray-300">Transformando espacios, mejorando vidas.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Contacto</h3>
+                    <ul class="mt-2 space-y-1 text-gray-300">
+                        <li>(123) 456-7890</li>
+                        <li>contacto@remodelhome.com</li>
+                        <li>123 Main St, Birmingham, AL</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Síguenos</h3>
+                    <div class="flex justify-center md:justify-start space-x-4 mt-2">
+                        <a href="#" class="text-gray-300 hover:text-terracota-suave transition duration-300"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-terracota-suave transition duration-300"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-400 text-sm">
+                &copy; 2024 RemodelHome. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+      lucide.createIcons();
+    </script>
+
+</body>
+</html>
